@@ -24,6 +24,8 @@ html,body{margin:0;height:100%;background:#fff;color:#000;font:15px/1.4 "Helveti
 #map:active{cursor:grabbing}
 #tip{position:fixed;pointer-events:none;background:#000;color:#fff;border-radius:8px;padding:10px 12px;font-size:14px;max-width:320px;display:none;z-index:3;line-height:1.4}
 #tip b{display:block}#tip .amt{font-size:20px;font-weight:700}#tip small{display:block;color:#ccc;margin-top:4px}
+@media (max-width:760px){.top{gap:6px;padding:6px 8px}.top b{font-size:14px;margin-right:2px}.top button{padding:4px 10px;min-height:32px;font-size:13px}.top a{font-size:12px}.hint{display:none}.top .xs{display:none}#bsrc{display:none}#zl{min-width:3em;font-size:13px}}
+#tip{max-width:min(320px,90vw)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style id="svgcss">
@@ -47,8 +49,8 @@ svg.hovering .edge:not(.hot),svg.hovering .lbl:not(.hot){opacity:.12}
 <div class="top"><b>US economy map</b>
 <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><span id="zl">100%</span>
 
-<button id="bsrc">Jump to sources</button><a href="graph.svg" download>SVG</a><a href="graph.png" download>PNG</a><a href="flows.csv" download>Flows + sources (CSV)</a><a href="10k-facts.csv" download>10-K facts (CSV)</a><a href="/">jorgiborgi.com</a>
-<span class="hint">Scroll or pinch to zoom, drag to pan, hover an arrow for its source.</span></div>
+<button id="bsrc">Jump to sources</button><a class="xs" href="graph.svg" download>SVG</a><a class="xs" href="graph.png" download>PNG</a><a href="flows.csv" download>Flows + sources (CSV)</a><a class="xs" href="10k-facts.csv" download>10-K facts (CSV)</a><a class="xs" href="/">jorgiborgi.com</a>
+<span class="hint">Scroll or pinch to zoom, drag to pan, hover or tap an arrow for its source.</span></div>
 <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zoomable money-flow poster"></svg>
 <div id="tip"></div>
 <script>
@@ -639,7 +641,8 @@ let TOTALH=5200;
 // pan / zoom
 let vb={x:0,y:0,w:W,h:5200};
 function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
-function fit(){const r=svg.getBoundingClientRect();const ar=r.width/r.height;vb.w=W;vb.h=W/ar;if(vb.h<DH){vb.h=DH+200;vb.w=vb.h*ar}vb.x=(W-vb.w)/2;vb.y=0;setVB()}
+function layout(){const h=document.querySelector('.top').offsetHeight;svg.style.top=h+'px';svg.style.height='calc(100% - '+h+'px)'}
+function fit(){layout();const r=svg.getBoundingClientRect();const ar=r.width/r.height;const gw=W,gh=DH+40;if(r.width<760){vb.h=gh;vb.w=gh*ar;vb.x=0;vb.y=0}else if(gw/gh>ar){vb.w=gw;vb.h=gw/ar;vb.x=0;vb.y=(gh-vb.h)/2}else{vb.h=gh;vb.w=gh*ar;vb.x=(gw-vb.w)/2;vb.y=0}setVB();const zl=document.getElementById('zl');if(zl)zl.textContent=Math.round(W/vb.w*100)+'%'}
 if(EXPORT){svg.setAttribute('width',W);vb={x:0,y:0,w:W,h:TOTALH};}
 draw();
 if(EXPORT){vb={x:0,y:0,w:W,h:TOTALH};svg.setAttribute('width',W);svg.setAttribute('height',TOTALH);setVB();document.body.dataset.ready=TOTALH}
