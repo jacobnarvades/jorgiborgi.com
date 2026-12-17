@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>US economy map</title>
-<meta name="description" content="Zoomable map of 294 money flows in the US economy, every arrow sourced to a filing or official release.">
+<meta name="description" content="Zoomable map of 295 money flows in the US economy, every arrow sourced to a filing or official release.">
 <meta property="og:title" content="US economy map">
-<meta property="og:description" content="294 money flows, arrows to scale, every number sourced. Zoom in on anything.">
+<meta property="og:description" content="295 money flows, arrows to scale, every number sourced. Zoom in on anything.">
 <meta property="og:image" content="https://jorgiborgi.com/us-economy-map/card.png">
 <meta property="og:url" content="https://jorgiborgi.com/us-economy-map/">
 <meta name="twitter:card" content="summary_large_image">
@@ -143,6 +143,7 @@ const P=[
  {n:'Small businesses by sector',x0:168,y0:1720,x1:4420,y1:1900}
 ];
 const S={
+mts:['Monthly Treasury Statement, September 2025: FY2025 receipts $5,235B, outlays $7,010B, deficit $1,775B','https://www.fiscal.treasury.gov/files/reports-statements/mts/mts0925.pdf'],
 pi:['BEA via FRED: personal interest income $1,968B, personal dividend income $2,248B (2025)','https://fred.stlouisfed.org/series/A064RC1A027NBEA'],
 z1:['Federal Reserve Z.1, table D.2: household net borrowing $688B (seasonally adjusted annual rate, 2025:Q4)','https://www.federalreserve.gov/releases/z1/20260319/html/d2.htm'],
 bea:['BEA Input-Output Accounts, Use table after redefinitions, producers\' prices, summary level, 2023 (business-to-business purchases); firm-size split from Census SUSB 2022 receipts','https://apps.bea.gov/industry/iTables%20Static%20Files/AllTablesIO.zip'],
@@ -530,7 +531,8 @@ const E=[
  {f:'RET',t:'PRO',l:"prof services + staffing + admin",a:79,tier:'D',b:60,src:'bea',why:"What these businesses bought from those, per BEA's 2023 input-output table. Largest parts: prof services $47B, staffing + admin $10B, repairs + services $9B. Big vs small firms split by their share of sales (Census SUSB 2022)."},
  {f:'ENC',t:'OLC',l:"wholesale + prof services",a:75,tier:'D',b:-60,src:'bea',why:"What these businesses bought from those, per BEA's 2023 input-output table. Largest parts: wholesale $26B, prof services $15B, rent $9B. Big vs small firms split by their share of sales (Census SUSB 2022)."},
  {f:'FIN',t:'YP',l:'interest + dividends',a:1480,tier:'D',b:140,src:'pi',why:'BEA 2025: personal interest income $1.97T + dividend income $2.25T. Working-age share set at 35% using the Fed Distributional Financial Accounts age split (assumption). Interest includes non-cash imputed interest on pensions and insurance.'},
- {f:'FIN',t:'YP',l:'net new mortgages + loans',a:550,tier:'D',b:-140,src:'z1',why:'Fed Z.1: households borrowed a net $688B at an annual rate in 2025:Q4 (mortgages, auto, card, student). ~80% assumed to be working-age. Pays for new homes, renovations and cars on the outflow side.'}
+ {f:'FIN',t:'YP',l:'net new mortgages + loans',a:550,tier:'D',b:-140,src:'z1',why:'Fed Z.1: households borrowed a net $688B at an annual rate in 2025:Q4 (mortgages, auto, card, student). ~80% assumed to be working-age. Pays for new homes, renovations and cars on the outflow side.'},
+ {f:'FIN',t:'TSY',l:'new Treasury debt sold (the deficit)',a:1775,tier:'F',b:-200,src:'mts',why:'FY2025 deficit of $1.775T (receipts $5.235T, outlays $7.010T), covered by selling Treasury bonds and bills. Buyers include banks, money-market funds, pensions, foreign holders and households; drawn from Banks & insurers for simplicity.'}
 ];
 
 {
