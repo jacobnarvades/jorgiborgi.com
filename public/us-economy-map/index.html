@@ -50,7 +50,7 @@ text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#000}
 .lbl rect{fill:#fff;fill-opacity:.94;stroke:#000;stroke-width:.7}.lbl.info rect{stroke-dasharray:2 2;stroke-opacity:.5}
 .lbl text{font-size:13px;font-weight:700}.lbl.info text{fill:#444;font-weight:400;font-style:italic}
 .edge.hot .body{stroke-opacity:1}.edge.hot .head{fill-opacity:1}
-svg.hovering .edge:not(.hot),svg.hovering .lbl:not(.hot){opacity:.12}
+svg.hovering .edge:not(.hot),svg.hovering .lbl:not(.hot){opacity:.12}#map.focus .edge:not(.on),#map.focus .lbl:not(.on){pointer-events:none}#map.focus.hovering .edge.on:not(.hot),#map.focus.hovering .lbl.on:not(.hot){opacity:.45}
 </style></head><body>
 <div class="top"><b>US economy map</b>
 <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><span id="zl">100%</span>
