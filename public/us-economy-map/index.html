@@ -26,6 +26,12 @@ html,body{margin:0;height:100%;background:#fff;color:#000;font:15px/1.4 "Helveti
 #tip b{display:block}#tip .amt{font-size:20px;font-weight:700}#tip small{display:block;color:#ccc;margin-top:4px}
 @media (max-width:760px){.top{gap:6px;padding:6px 8px}.top b{font-size:14px;margin-right:2px}.top button{padding:4px 10px;min-height:32px;font-size:13px}.top a{font-size:12px}.hint{display:none}.top .xs{display:none}#bsrc{display:none}#zl{min-width:3em;font-size:13px}}
 #tip{max-width:min(320px,90vw)}
+#map.focus .edge:not(.on),#map.focus .lbl:not(.on){opacity:.05}#map.focus .node:not(.on):not(.nb){opacity:.2}#map .node{cursor:pointer}
+#map.focus .node.on rect{stroke-width:3}
+#sel{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;align-items:center;gap:10px;background:#000;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;z-index:3;max-width:94vw}
+#sel span{color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sel b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){#sel{border-radius:16px;font-size:13px;flex-wrap:wrap;row-gap:2px;width:94vw}#sel b,#sel span{white-space:normal}}
+#sel button{background:#fff;color:#000;border:0;border-radius:999px;width:30px;height:30px;font-size:18px;cursor:pointer;flex:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style id="svgcss">
@@ -50,9 +56,9 @@ svg.hovering .edge:not(.hot),svg.hovering .lbl:not(.hot){opacity:.12}
 <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><span id="zl">100%</span>
 
 <button id="bsrc">Jump to sources</button><a class="xs" href="graph.svg" download>SVG</a><a class="xs" href="graph.png" download>PNG</a><a href="flows.csv" download>Flows + sources (CSV)</a><a class="xs" href="10k-facts.csv" download>10-K facts (CSV)</a><a class="xs" href="/">jorgiborgi.com</a>
-<span class="hint">Scroll or pinch to zoom, drag to pan, hover or tap an arrow for its source.</span></div>
+<span class="hint">Scroll or pinch to zoom, drag to pan, hover or tap an arrow for its source, click a box to isolate its flows.</span></div>
 <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zoomable money-flow poster"></svg>
-<div id="tip"></div>
+<div id="sel" role="status"></div><div id="tip"></div>
 <script>
 const N=[
  {id:'PA',n:'Placement agents & IR',s:'«enabler» raise from LPs',d:'Raises capital from pensions, endowments, insurers for PE and credit funds.',x:462,y:364,w:360,h:60},
@@ -573,10 +579,10 @@ function draw(){
  el('text',{x:120,y:150,class:'sub'},T).textContent=`US flows, about 2025–26, $ per year. Solid arrows = money; width ${mode==='lin'?'proportional to dollars (1 unit ≈ $'+Math.round(MAX/WMAX)+'B/yr; flows under ~$30B are thinner than a unit, so a hairline guide marks them)':'∝ √dollars (readable; ratios not true)'}. Dashed = information, labor, automation. Provenance: no mark = filed figure (10-K or official release); ° = derived from a filed total with a stated split; * = estimate. [n] = source number (see Sources).`;
  const gP=el('g',{class:'pkg'},svg);
  P.forEach(p=>{const tw=p.n.length*7.6+110;el('path',{d:`M${p.x0},${p.y0} h${tw} v-24 h-${tw} z`},gP);el('rect',{x:p.x0,y:p.y0,width:p.x1-p.x0,height:p.y1-p.y0},gP);el('text',{x:p.x0+8,y:p.y0-7},gP).textContent='«package» '+p.n});
- const gE=el('g',{},svg),gN=el('g',{},svg),L=[];
+ const gE=el('g',{},svg),gN=el('g',{},svg),L=[];NG={};EG=[];
  E.forEach((e,i)=>{
   const A=byId[e.f],B=byId[e.t],money=!!e.a,w=money?wid(e.a):1.8;
-  const g=el('g',{class:'edge'+(money?'':' info'),'data-i':i},gE);
+  const g=el('g',{class:'edge'+(money?'':' info'),'data-i':i},gE);EG.push({e,g});
   let d,ex,ey,ux,uy,pt;
   if(e.self){const x0=A.x+A.w/2-40,y0=A.y-(A.h||H0)/2,x1=A.x+A.w/2,y1=A.y-10;ex=x1+3;ey=y1;
    d=`M${x0},${y0} C${x0+60},${y0-260} ${x1+300},${y1-80} ${ex+18},${ey}`;ux=-1;uy=0;pt=()=>[x1+120,y0-150];}
@@ -595,7 +601,7 @@ function draw(){
   if(!EXPORT){g.addEventListener('pointerenter',ev=>show(ev,e,g));g.addEventListener('pointerleave',()=>hide(g))}
  });
  N.forEach(n=>{const h=n.h||H0,sm=!!n.h;
-  const g=el('g',{class:'node'+(n.info?' info':''),transform:`translate(${n.x-n.w/2},${n.y-h/2})`},gN);
+  const g=el('g',{class:'node'+(n.info?' info':''),'data-id':n.id,transform:`translate(${n.x-n.w/2},${n.y-h/2})`},gN);NG[n.id]=g;
   if(n.d)el('title',{},g).textContent=n.d;
   el('rect',{width:n.w,height:h,rx:3},g);
   el('line',{x1:0,x2:n.w,y1:sm?34:36,y2:sm?34:36},g);
@@ -637,7 +643,13 @@ function draw(){
  el('text',{x:120,y,class:'note'},gB).textContent='Notes: national totals; nodes do not balance because saving, loan principal and asset sales are not drawn; the small-business aggregate box carries PE/VC deals, retiree spending and a few shared costs; bond principal rollovers omitted (interest only); hyperscaler capex beyond Nvidia goes to construction/memory/land not drawn; the small-business→big tech loop is read as ads + SaaS. In-group media nodes are illustrative of what each group reads, not measured audiences.';
  if(y+60!==TOTALH){TOTALH=y+60;if(EXPORT){svg.setAttribute('height',TOTALH)}setVB();draw();return}
 }
-let TOTALH=5200;
+let TOTALH=5200,NG={},EG=[];
+function clearFocus(){svg.classList.remove('focus');svg.querySelectorAll('.on,.nb').forEach(x=>x.classList.remove('on','nb'));const b=document.getElementById('sel');if(b)b.style.display='none'}
+function focusNode(id){clearFocus();const n=N.find(x=>x.id===id);if(!n||!NG[id])return;svg.classList.add('focus');NG[id].classList.add('on');
+ let si=0,so=0,ci=0,co=0;EG.forEach(({e,g})=>{if(e.f!==id&&e.t!==id)return;g.classList.add('on');g.lbl&&g.lbl.classList.add('on');const o=e.f===id?e.t:e.f;NG[o]&&NG[o].classList.add('nb');
+  if(e.a&&e.f!==e.t){if(e.t===id){si+=e.a;ci++}else{so+=e.a;co++}}});
+ const b=document.getElementById('sel');b.innerHTML=`<b>${n.n}</b><span>in ${fmt(si)} (${ci} flows) · out ${fmt(so)} (${co} flows)</span><button aria-label="Clear selection">×</button>`;
+ b.style.display='flex';b.querySelector('button').onclick=clearFocus}
 // pan / zoom
 let vb={x:0,y:0,w:W,h:5200};
 function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
@@ -653,19 +665,20 @@ else{
   document.getElementById('zl').textContent=Math.round(W/vb.w*100)+'%'};
  svg.addEventListener('wheel',ev=>{ev.preventDefault();zoom(Math.exp(ev.deltaY*.0015),ev.clientX,ev.clientY)},{passive:false});
  const ptrs=new Map();let last=null,pinch=null;
- svg.addEventListener('pointerdown',ev=>{svg.setPointerCapture(ev.pointerId);ptrs.set(ev.pointerId,[ev.clientX,ev.clientY]);last=[ev.clientX,ev.clientY]});
+ let tap=null;
+ svg.addEventListener('pointerdown',ev=>{tap=ptrs.size===0?[ev.clientX,ev.clientY]:null;svg.setPointerCapture(ev.pointerId);ptrs.set(ev.pointerId,[ev.clientX,ev.clientY]);last=[ev.clientX,ev.clientY]});
  svg.addEventListener('pointermove',ev=>{if(!ptrs.has(ev.pointerId)){moveTip(ev);return}ptrs.set(ev.pointerId,[ev.clientX,ev.clientY]);
   const r=svg.getBoundingClientRect();
   if(ptrs.size===2){const [a,b]=[...ptrs.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/dd,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=dd;return}
   vb.x-=(ev.clientX-last[0])/r.width*vb.w;vb.y-=(ev.clientY-last[1])/r.height*vb.h;last=[ev.clientX,ev.clientY];setVB()});
- const up=ev=>{ptrs.delete(ev.pointerId);pinch=null;if(ptrs.size===1)last=[...ptrs.values()][0]};
+ const up=ev=>{if(tap&&ptrs.size===1&&Math.hypot(ev.clientX-tap[0],ev.clientY-tap[1])<7){const t=document.elementFromPoint(ev.clientX,ev.clientY),nd=t&&t.closest&&t.closest('.node');if(nd)focusNode(nd.dataset.id);else if(!(t&&t.closest&&t.closest('.edge,.lbl')))clearFocus()}tap=null;ptrs.delete(ev.pointerId);pinch=null;if(ptrs.size===1)last=[...ptrs.values()][0]};
  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
  const B=(id,f)=>document.getElementById(id).addEventListener('click',f);
  B('zin',()=>{const r=svg.getBoundingClientRect();zoom(.6,r.left+r.width/2,r.top+r.height/2)});
  B('zout',()=>{const r=svg.getBoundingClientRect();zoom(1/.6,r.left+r.width/2,r.top+r.height/2)});
  B('zfit',fit);
  B('bsrc',()=>{const r=svg.getBoundingClientRect();vb.w=W;vb.h=W*r.height/r.width;vb.x=0;vb.y=DH-60;setVB()});
- addEventListener('resize',fit);
+ addEventListener('resize',fit);addEventListener('keydown',ev=>{if(ev.key==='Escape')clearFocus()});
 }
 function hide(g){tip.style.display='none';g.classList.remove('hot');g.lbl&&g.lbl.classList.remove('hot');svg.classList.remove('hovering')}
 function show(ev,e,g){g.classList.add('hot');g.lbl&&g.lbl.classList.add('hot');svg.classList.add('hovering');const s=e.src&&S[e.src];
