@@ -569,7 +569,7 @@ function draw(){
  el('rect',{x:0,y:0,width:W,height:TOTALH,fill:'#fff'},svg);
  // title block
  const T=el('g',{},svg);
- el('text',{x:120,y:110,class:'h1'},T).textContent='Where the money goes: households, healthcare, Washington, Wall Street and the AI build-out';
+ el('text',{x:120,y:110,class:'h1'},T).textContent='US economy map · updated Dec 16, 2026';
  el('text',{x:120,y:150,class:'sub'},T).textContent=`US flows, about 2025–26, $ per year. Solid arrows = money; width ${mode==='lin'?'proportional to dollars (1 unit ≈ $'+Math.round(MAX/WMAX)+'B/yr; flows under ~$30B are thinner than a unit, so a hairline guide marks them)':'∝ √dollars (readable; ratios not true)'}. Dashed = information, labor, automation. Provenance: no mark = filed figure (10-K or official release); ° = derived from a filed total with a stated split; * = estimate. [n] = source number (see Sources).`;
  const gP=el('g',{class:'pkg'},svg);
  P.forEach(p=>{const tw=p.n.length*7.6+110;el('path',{d:`M${p.x0},${p.y0} h${tw} v-24 h-${tw} z`},gP);el('rect',{x:p.x0,y:p.y0,width:p.x1-p.x0,height:p.y1-p.y0},gP);el('text',{x:p.x0+8,y:p.y0-7},gP).textContent='«package» '+p.n});
