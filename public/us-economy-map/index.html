@@ -46,7 +46,7 @@ svg.hovering .edge:not(.hot),svg.hovering .lbl:not(.hot){opacity:.12}
 </style></head><body>
 <div class="top"><b>US economy map</b>
 <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><span id="zl">100%</span>
-<button id="lin" aria-pressed="true">Linear (true scale)</button><button id="sqrt" aria-pressed="false">√ scale</button>
+
 <button id="bsrc">Jump to sources</button><a href="graph.svg" download>SVG</a><a href="graph.png" download>PNG</a><a href="flows.csv" download>Flows + sources (CSV)</a><a href="10k-facts.csv" download>10-K facts (CSV)</a><a href="/">jorgiborgi.com</a>
 <span class="hint">Scroll or pinch to zoom, drag to pan, hover an arrow for its source.</span></div>
 <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zoomable money-flow poster"></svg>
@@ -548,7 +548,7 @@ const E=[
 const W=8700,DH=4800,H0=74;
 const svg=document.getElementById('map'),tip=document.getElementById('tip'),NS='http://www.w3.org/2000/svg';
 const EXPORT=location.search.includes('export');
-let mode=location.search.includes('sqrt')?'sqrt':'lin';
+let mode='lin';
 const byId=Object.fromEntries(N.map(n=>[n.id,n]));
 const tierOf=e=>e.tier||(!e.est?(e.src?'F':'E'):(e.src?'D':'E'));const mk=e=>({F:'',D:'°',E:'*'})[tierOf(e)];
 const fmt=a=>a>=1000?'$'+(a/1000).toFixed(2).replace(/\.?0+$/,'')+'T':a<1?'$'+Math.round(a*1000)+'M':'$'+(a<10&&a%1?a.toFixed(1):Math.round(a))+'B';
@@ -662,8 +662,6 @@ else{
  B('zout',()=>{const r=svg.getBoundingClientRect();zoom(1/.6,r.left+r.width/2,r.top+r.height/2)});
  B('zfit',fit);
  B('bsrc',()=>{const r=svg.getBoundingClientRect();vb.w=W;vb.h=W*r.height/r.width;vb.x=0;vb.y=DH-60;setVB()});
- B('lin',()=>{mode='lin';lin.setAttribute('aria-pressed','true');sqrt.setAttribute('aria-pressed','false');draw();setVB()});
- B('sqrt',()=>{mode='sqrt';sqrt.setAttribute('aria-pressed','true');lin.setAttribute('aria-pressed','false');draw();setVB()});
  addEventListener('resize',fit);
 }
 function hide(g){tip.style.display='none';g.classList.remove('hot');g.lbl&&g.lbl.classList.remove('hot');svg.classList.remove('hovering')}
