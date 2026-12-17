@@ -31,6 +31,7 @@ html,body{margin:0;height:100%;background:#fff;color:#000;font:15px/1.4 "Helveti
 #sel{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;align-items:center;gap:10px;background:#000;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;z-index:3;max-width:94vw}
 #sel span{color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sel b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){#sel{border-radius:16px;font-size:13px;flex-wrap:wrap;row-gap:2px;width:94vw}#sel b,#sel span{white-space:normal}}
+#map .edge.fin .body{stroke:#1f9d4a;stroke-opacity:.9}#map .edge.fin .head{fill:#1f9d4a;fill-opacity:1}#map .edge.fout .body{stroke:#d63a2f;stroke-opacity:.9}#map .edge.fout .head{fill:#d63a2f;fill-opacity:1}#map .lbl.fin rect{stroke:#1f9d4a}#map .lbl.fin text{fill:#137a37}#map .lbl.fout rect{stroke:#d63a2f}#map .lbl.fout text{fill:#b22b21}#sel i{font-style:normal;font-weight:700}#sel .gi{color:#5fe08a}#sel .ro{color:#ff7b6e}
 #sel button{background:#fff;color:#000;border:0;border-radius:999px;width:30px;height:30px;font-size:18px;cursor:pointer;flex:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -624,11 +625,11 @@ function draw(){
  if(y+60!==TOTALH){TOTALH=y+60;if(EXPORT){svg.setAttribute('height',TOTALH)}setVB();draw();return}
 }
 let TOTALH=5200,NG={},EG=[];
-function clearFocus(){svg.classList.remove('focus');svg.querySelectorAll('.on,.nb').forEach(x=>x.classList.remove('on','nb'));const b=document.getElementById('sel');if(b)b.style.display='none'}
+function clearFocus(){svg.classList.remove('focus');svg.querySelectorAll('.on,.nb').forEach(x=>x.classList.remove('on','nb','fin','fout'));const b=document.getElementById('sel');if(b)b.style.display='none'}
 function focusNode(id){clearFocus();const n=N.find(x=>x.id===id);if(!n||!NG[id])return;svg.classList.add('focus');NG[id].classList.add('on');
- let si=0,so=0,ci=0,co=0;EG.forEach(({e,g})=>{if(e.f!==id&&e.t!==id)return;g.classList.add('on');g.lbl&&g.lbl.classList.add('on');const o=e.f===id?e.t:e.f;NG[o]&&NG[o].classList.add('nb');
+ let si=0,so=0,ci=0,co=0;EG.forEach(({e,g})=>{if(e.f!==id&&e.t!==id)return;g.classList.add('on');g.lbl&&g.lbl.classList.add('on');if(e.f!==e.t){const c=e.t===id?'fin':'fout';g.classList.add(c);g.lbl&&g.lbl.classList.add(c)}const o=e.f===id?e.t:e.f;NG[o]&&NG[o].classList.add('nb');
   if(e.a&&e.f!==e.t){if(e.t===id){si+=e.a;ci++}else{so+=e.a;co++}}});
- const b=document.getElementById('sel');b.innerHTML=`<b>${n.n}</b><span>in ${fmt(si)} (${ci} flows) · out ${fmt(so)} (${co} flows)</span><button aria-label="Clear selection">×</button>`;
+ const b=document.getElementById('sel');b.innerHTML=`<b>${n.n}</b><span><i class="gi">in ${fmt(si)}</i> (${ci} flows) · <i class="ro">out ${fmt(so)}</i> (${co} flows)</span><button aria-label="Clear selection">×</button>`;
  b.style.display='flex';b.querySelector('button').onclick=clearFocus}
 // pan / zoom
 let vb={x:0,y:0,w:W,h:5200};
