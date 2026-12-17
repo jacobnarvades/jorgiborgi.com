@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>US economy map</title>
-<meta name="description" content="Zoomable map of 295 money flows in the US economy, every arrow sourced to a filing or official release.">
+<meta name="description" content="Zoomable map of 299 money flows in the US economy, every arrow sourced to a filing or official release.">
 <meta property="og:title" content="US economy map">
-<meta property="og:description" content="295 money flows, arrows to scale, every number sourced. Zoom in on anything.">
+<meta property="og:description" content="299 money flows, arrows to scale, every number sourced. Zoom in on anything.">
 <meta property="og:image" content="https://jorgiborgi.com/us-economy-map/card.png">
 <meta property="og:url" content="https://jorgiborgi.com/us-economy-map/">
 <meta name="twitter:card" content="summary_large_image">
@@ -46,7 +46,7 @@ text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#000}
 .edge .guide{fill:none;stroke:#000;stroke-opacity:.3;stroke-width:.9}
 .edge .body{fill:none;stroke:#000;stroke-opacity:.75}
 .edge .head{fill:#000;fill-opacity:.85}
-.edge.info .body{stroke:#000;stroke-opacity:.4;stroke-dasharray:7 6}.edge.info .head{fill-opacity:.4}
+.edge.swap .body{stroke-dasharray:2 7;stroke-linecap:round}.edge.subf .body{stroke-opacity:.35}.edge.info .body{stroke:#000;stroke-opacity:.4;stroke-dasharray:7 6}.edge.info .head{fill-opacity:.4}
 .edge .hit{fill:none;stroke:transparent;stroke-width:16}
 .lbl rect{fill:#fff;fill-opacity:.94;stroke:#000;stroke-width:.7}.lbl.info rect{stroke-dasharray:2 2;stroke-opacity:.5}
 .lbl text{font-size:13px;font-weight:700}.lbl.info text{fill:#444;font-weight:400;font-style:italic}
@@ -261,13 +261,13 @@ const E=[
  {f:'TEL',t:'INS',l:'employer health premiums',a:25,est:1,b:56,src:'nhe',why:'Employer share of job-based premiums, by headcount; most big employers self-insure, with insurers administering the plans.'},
  {f:'DEF',t:'INS',l:'employer health premiums',a:25,est:1,b:56,src:'nhe',why:'Employer share of job-based premiums, by headcount; most big employers self-insure, with insurers administering the plans.'},
  {f:'PHA',t:'INS',l:'employer health premiums',a:20,est:1,b:56,src:'nhe',why:'Employer share of job-based premiums, by headcount; most big employers self-insure, with insurers administering the plans.'},
- {f:'FIN',t:'BOOM',l:'dividends + buybacks',a:170,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: JPMorgan $48.2B, BofA $21.4B buybacks.'},
- {f:'IND',t:'BOOM',l:'dividends + buybacks',a:130,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: Chevron $24.8B, Caterpillar $7.9B.'},
- {f:'OLC',t:'BOOM',l:'dividends + buybacks',a:100,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities.'},
- {f:'PHA',t:'BOOM',l:'dividends + buybacks',a:90,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: AbbVie $11.7B, Lilly $9.5B, J&J $6.0B buybacks.'},
- {f:'RET',t:'BOOM',l:'dividends + buybacks',a:80,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: Walmart $15.6B + P&G $15.3B + Costco $0.8B buybacks/dividends.'},
- {f:'TEL',t:'BOOM',l:'dividends + buybacks',a:50,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: Verizon $11.5B, AT&T $8.2B dividends, Comcast $7.2B buybacks.'},
- {f:'DEF',t:'BOOM',l:'dividends + buybacks',a:30,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: RTX $3.6B dividends, Lockheed $3.0B buybacks.'},
+ {f:'FIN',t:'BOOM',l:'dividends + buybacks',a:170,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: JPMorgan $48.2B, BofA $21.4B buybacks. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
+ {f:'IND',t:'BOOM',l:'dividends + buybacks',a:130,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: Chevron $24.8B, Caterpillar $7.9B. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
+ {f:'OLC',t:'BOOM',l:'dividends + buybacks',a:100,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
+ {f:'PHA',t:'BOOM',l:'dividends + buybacks',a:90,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: AbbVie $11.7B, Lilly $9.5B, J&J $6.0B buybacks. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
+ {f:'RET',t:'BOOM',l:'dividends + buybacks',a:80,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: Walmart $15.6B + P&G $15.3B + Costco $0.8B buybacks/dividends. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
+ {f:'TEL',t:'BOOM',l:'dividends + buybacks',a:50,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: Verizon $11.5B, AT&T $8.2B dividends, Comcast $7.2B buybacks. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
+ {f:'DEF',t:'BOOM',l:'dividends + buybacks',a:30,est:1,b:84,src:'spx',why:'Sector share of ~$1.35T S&P 500 payouts outside big tech; boomers hold roughly half of US equities. 10-K anchor: RTX $3.6B dividends, Lockheed $3.0B buybacks. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
  {f:'RET',t:'SLG',l:'state/local business tax',a:60,est:1,b:56,src:'slt',why:'Property, franchise and state corporate taxes, rough split of ~$250B.'},
  {f:'FIN',t:'SLG',l:'state/local business tax',a:50,est:1,b:56,src:'slt',why:'Property, franchise and state corporate taxes, rough split of ~$250B.'},
  {f:'IND',t:'SLG',l:'state/local business tax',a:50,est:1,b:56,src:'slt',why:'Property, franchise and state corporate taxes, rough split of ~$250B.'},
@@ -284,10 +284,10 @@ const E=[
  {f:'TEL',t:'CD',l:'M&A budget',a:150,est:1,b:-84,src:'ma',why:'Sector share of ~$1.1T in strategic acquisitions by large companies.'},
  {f:'RET',t:'CD',l:'M&A budget',a:100,est:1,b:-84,src:'ma',why:'Sector share of ~$1.1T in strategic acquisitions by large companies.'},
  {f:'DEF',t:'CD',l:'M&A budget',a:50,est:1,b:-84,src:'ma',why:'Sector share of ~$1.1T in strategic acquisitions by large companies.'},
- {f:'FIN',t:'CONS',l:'consulting fees',a:20,est:1,b:-84,src:'con',why:'Banks and insurers are big MBB/Big 4 clients.'},
- {f:'PHA',t:'CONS',l:'consulting fees',a:15,est:1,b:-84,src:'con',why:'Pharma strategy and launch work.'},
- {f:'OLC',t:'CONS',l:'consulting fees',a:25,est:1,b:-84,src:'con',why:'Rest of corporate consulting spend.'},
- {f:'OLC',t:'IB',l:'bond + equity underwriting',a:10,est:1,b:-56,why:'Corporate DCM/ECM fees.'},
+ {sub:1,f:'FIN',t:'CONS',l:'consulting fees',a:20,est:1,b:-84,src:'con',why:'Banks and insurers are big MBB/Big 4 clients. Already counted inside the BEA professional-services arrows; shown for the finance view and left out of box totals.'},
+ {sub:1,f:'PHA',t:'CONS',l:'consulting fees',a:15,est:1,b:-84,src:'con',why:'Pharma strategy and launch work. Already counted inside the BEA professional-services arrows; shown for the finance view and left out of box totals.'},
+ {sub:1,f:'OLC',t:'CONS',l:'consulting fees',a:25,est:1,b:-84,src:'con',why:'Rest of corporate consulting spend. Already counted inside the BEA professional-services arrows; shown for the finance view and left out of box totals.'},
+ {sub:1,f:'OLC',t:'IB',l:'bond + equity underwriting',a:10,est:1,b:-56,why:'Corporate DCM/ECM fees. Already counted inside the BEA professional-services arrows; shown for the finance view and left out of box totals.'},
  {f:'RST',t:'YP',l:'owner profits',a:150,est:1,b:210,src:'prop',why:'Proprietors\' income (~$2T/yr, BEA), working-age owners\' share.'},
  {f:'CON',t:'YP',l:'owner profits',a:400,est:1,b:210,src:'prop',why:'Proprietors\' income (~$2T/yr, BEA), working-age owners\' share.'},
  {f:'PRO',t:'YP',l:'owner profits',a:550,est:1,b:210,src:'prop',why:'Proprietors\' income (~$2T/yr, BEA), working-age owners\' share.'},
@@ -318,7 +318,7 @@ const E=[
  {f:'FIN',t:'HC',l:'workers\' comp + auto medical',a:45,est:1,b:60,src:'wc',why:'Workers\' comp paid $64.1B in 2023, ~47% medical; plus auto-insurance medical claims.'},
  {f:'INS',t:'HC',l:'claims paid to providers + pharmacies',a:2550,est:1,b:-60,src:'nhe',why:'Insurers take in ~$2.9T and pay ~86% out as claims (medical loss ratio).'},
  {f:'INS',t:'YP',l:'wages',a:150,est:1,b:75,src:'pw',why:'Insurer and PBM payroll, rough.'},
- {f:'INS',t:'BOOM',l:'dividends + buybacks',a:40,est:1,b:60,src:'spx',why:'UnitedHealth, Elevance, Cigna and others, rough. 10-K anchor: UnitedHealth $5.5B buybacks.'},
+ {f:'INS',t:'BOOM',l:'dividends + buybacks',a:40,est:1,b:60,src:'spx',why:'UnitedHealth, Elevance, Cigna and others, rough. 10-K anchor: UnitedHealth $5.5B buybacks. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
  {f:'INS',t:'TSY',l:'corporate tax',a:20,est:1,b:-60,src:'ctax',why:'Rough.'},
  {f:'YP',t:'ENC',l:'new homes',a:330,est:1,b:80,src:'cns',why:'New single-family homes (~$430B of 2025 residential), working-age buyers; mostly mortgage-financed.'},
  {f:'BOOM',t:'ENC',l:'new homes',a:70,est:1,b:90,src:'cns',why:'Retiree and downsizer purchases, rough.'},
@@ -336,7 +336,7 @@ const E=[
  {f:'ENC',t:'YP',l:'wages',a:260,est:1,b:75,src:'pw',why:'Large builders, homebuilders and engineering firms; construction payroll is ~$600B total.'},
  {f:'ENC',t:'TSY',l:'corporate + payroll tax',a:35,est:1,b:-60,src:'ctax',why:'Rough.'},
  {f:'ENC',t:'INS',l:'employer health premiums',a:25,est:1,b:40,src:'nhe',why:'Rough.'},
- {f:'ENC',t:'BOOM',l:'dividends + buybacks',a:25,est:1,b:60,src:'spx',why:'Homebuilders like D.R. Horton and Lennar buy back stock heavily, rough.'},
+ {f:'ENC',t:'BOOM',l:'dividends + buybacks',a:25,est:1,b:60,src:'spx',why:'Homebuilders like D.R. Horton and Lennar buy back stock heavily, rough. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
  {f:'BOOM',t:'BT',l:'iPhones · Prime · subscriptions',a:40,est:1,b:90,why:'Retiree share.'},
  {f:'BT',t:'IND',l:'servers · networking · power gear',a:120,est:1,b:60,src:'cap',why:'Dell, Supermicro, Arista, Vertiv, GE Vernova and similar suppliers to AI data centers, rough.'},
  {f:'SLG',t:'SWT',l:'government IT',a:80,est:1,b:60,src:'slt',why:'State and local IT spending, rough.'},
@@ -346,11 +346,11 @@ const E=[
  {f:'SWT',t:'YP',l:'wages',a:400,est:1,b:75,src:'pw',why:'Software publishers and computer-systems-design payroll at large firms, rough.'},
  {f:'SWT',t:'NV',l:'GPUs (Oracle, CoreWeave-style clouds)',a:30,est:1,b:60,src:'nv',why:'Oracle and neoclouds buying Nvidia for AI capacity, rough.'},
  {f:'SWT',t:'ROW',l:'imports: IT services (India etc.)',a:80,est:1,b:-60,src:'trd',why:'Computer and IT service imports, rough.'},
- {f:'SWT',t:'BOOM',l:'dividends + buybacks',a:60,est:1,b:60,src:'spx',why:'Oracle, Cisco, Adobe, Salesforce and others, rough.'},
+ {f:'SWT',t:'BOOM',l:'dividends + buybacks',a:60,est:1,b:60,src:'spx',why:'Oracle, Cisco, Adobe, Salesforce and others, rough. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
  {f:'SWT',t:'TSY',l:'corporate + payroll tax',a:45,est:1,b:-60,src:'ctax',why:'Rough.'},
  {f:'SWT',t:'INS',l:'employer health premiums',a:30,est:1,b:40,src:'nhe',why:'Rough.'},
  {f:'SWT',t:'CD',l:'M&A budget',a:80,est:1,b:-60,src:'ma',why:'Software is a top M&A sector, rough.'},
- {f:'NV',t:'BOOM',l:'dividends + buybacks',a:20,tier:'D',b:60,src:'edgar',why:'Nvidia 10-K buybacks $40.1B (FY ending Jan 2026); half to boomers (Fed DFA equity holdings).'},
+ {f:'NV',t:'BOOM',l:'dividends + buybacks',a:20,tier:'D',b:60,src:'edgar',why:'Nvidia 10-K buybacks $40.1B (FY ending Jan 2026); half to boomers (Fed DFA equity holdings). About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
  {f:'NV',t:'TSY',l:'income taxes paid (worldwide)',a:20,tier:'F',b:-60,src:'edgar',why:'Nvidia 10-K income taxes paid, net: $20.3B.'},
  {f:'TSY',t:'BOOM',l:'federal employee pensions',a:250,est:1,b:-80,src:'outl',why:'Civilian and military retirement inside the $701.6B income-security function, rough split.'},
  {f:'RET',t:'ROW',l:'imports: consumer goods',a:1400,est:1,b:-60,src:'trd',why:'Share of $4.33T 2025 imports (goods $3.4T, services $0.9T): apparel, electronics, toys, furniture, food.'},
@@ -375,12 +375,14 @@ const E=[
  {f:'OSB',t:'TSY',l:'tariffs (customs duties)',a:20,est:1,b:-60,src:'cus',why:'Share of $195B FY2025 customs duties.'},
  {f:'OLC',t:'TSY',l:'tariffs (customs duties)',a:15,est:1,b:-60,src:'cus',why:'Share of $195B FY2025 customs duties.'},
  {f:'AGY',t:'YP',l:'wages',a:35,est:1,b:75,src:'pw',why:'Agency payroll, rough.'},
- {f:'AGY',t:'BOOM',l:'dividends + buybacks',a:5,est:1,b:60,why:'Rough.'},
+ {f:'AGY',t:'BOOM',l:'dividends + buybacks',a:5,est:1,b:60,why:'Rough. About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
  {f:'YP',t:'SB',l:'labor (time)',b:-98},
  {f:'YP',t:'TSY',a:2150,l:'income tax',est:1,b:-126,src:'tr',why:'FY2025 individual income tax was $2.656T; ~80% paid by working-age households (my split).'},
  {f:'TSY',t:'HC',a:510,l:'traditional Medicare',est:1,b:-224,src:'kffm',why:'Traditional Medicare Part A and B benefits were $481B in 2025, plus admin.'},
- {f:'YP',t:'BOOM',a:700,l:'rent',est:1,b:-56,src:'zil',why:'Total US rent was $512B in 2019; rents are up ~35% since. Not all landlords are boomers.'},
- {f:'YP',t:'K401',a:550,l:'contributions',est:1,b:42,src:'ici',why:'Large plans got ~$517B in 2023 ($181B = 35% employer). Grossed up slightly for 2025–26.'},
+ {f:'YP',t:'BOOM',l:'rent to individual landlords',a:300,est:1,b:84,src:'zil',why:'Total US rent ≈ $690B (2019 $512B, +35%). Individual landlords own much of the rental stock and skew older; working-age landlords are not drawn. Rough split.'},
+ {f:'YP',t:'OLC',l:'rent to corporate landlords + REITs',a:330,est:1,b:-84,src:'zil',why:'Apartment REITs, institutional owners and property companies. Rough split of total rent.'},
+ {f:'YP',t:'K401',l:'employee contributions',a:360,est:1,b:0,src:'ici',why:'Large plans got ~$517B in 2023, 35% from employers; employee deferrals ≈ $360B grossed up for 2025–26.'},
+ {f:'OLC',t:'K401',l:'employer match (all employers)',a:190,est:1,b:-84,src:'ici',why:'Employer contributions (~35% of DC inflows) from all employers, drawn from one box for simplicity. Not part of the wage arrows.'},
  {f:'BOOM',t:'HC',a:175,l:'out-of-pocket',est:1,b:-56,src:'nhe',why:'Seniors pay roughly 30% of out-of-pocket spending.'},
  {f:'HC',t:'BOOM',l:'life',b:-56},
  {f:'BOOM',t:'PCR',a:150,l:'annuities at PE-owned insurers',est:1,b:-70,src:'limra',why:'US annuity sales were $464B in 2025; insurers tied to Apollo, KKR, Blackstone and others write roughly a third.'},
@@ -388,7 +390,7 @@ const E=[
  {f:'TSY',t:'BOOM',a:300,l:'Treasury interest',est:1,b:-56,why:'~30% of ~$1T net interest reaches households and retirement funds, my split.'},
  {f:'BT',t:'BTG',a:250,l:'comp + RSUs',est:1,b:-42,why:'Rough payroll of the Mag-7 and major labs, excluding warehouse staff.'},
  {f:'BT',t:'NV',a:194,l:'GPU / compute',b:-56,src:'nv',why:'Nvidia FY26 data-center revenue, mostly from hyperscalers. TSMC is paid through Nvidia.'},
- {f:'BT',t:'BOOM',a:121,l:'dividends + buybacks',tier:'D',b:-60,src:'edgar',why:'10-K payouts: Apple $106.1B, Alphabet $55.8B, Microsoft $48.7B, Meta $31.6B = $242B; half to boomers, who hold about half of US equities (Fed DFA).'},
+ {f:'BT',t:'BOOM',a:121,l:'dividends + buybacks',tier:'D',b:-60,src:'edgar',why:'10-K payouts: Apple $106.1B, Alphabet $55.8B, Microsoft $48.7B, Meta $31.6B = $242B; half to boomers, who hold about half of US equities (Fed DFA). About half of payouts are buybacks, which are an asset swap (shareholders sell stock back), not income.'},
  {f:'TSY',t:'PCR',a:20,l:'yields',est:1,b:56,src:'outl',why:'Treasury interest on insurer balance sheets run by private-credit firms; small, they mostly hold corporate credit.'},
  {f:'TSY',t:'HF',a:60,l:'basis-trade yield',est:1,b:-56,src:'outl',why:'Hedge funds hold large Treasury positions via the cash-futures basis trade; my split of ~$1T.'},
  {f:'TSY',t:'FED',a:150,l:'interest on Fed holdings',est:1,b:-42,src:'outl',why:'Fed holds ~$4T of Treasuries at ~3.5%. Remittances back to Treasury are ≈$0 while the Fed books a deferred asset.'},
@@ -396,13 +398,12 @@ const E=[
  {f:'BT',t:'BT',a:100,l:'circular financing',est:1,self:1,src:'oai',why:'OpenAI has ~$1T of multi-year compute deals (Oracle, Nvidia, AMD, AWS, CoreWeave), annualized.'},
  {f:'PCR',t:'BT',a:100,l:'data-center credit',est:1,b:56,src:'hyp',why:'Hyperion alone was ~$30B. Including other deals, private credit lends roughly $100B a year.'},
  {f:'BT',t:'TSY',a:102,l:'income taxes paid (worldwide)',tier:'F',b:-60,src:'edgar',why:'10-K income taxes paid, net: Apple $43.4B, Alphabet $21.5B, Microsoft $21.2B, Amazon $8.3B, Meta $7.6B. Worldwide; US share not broken out in XBRL.'},
- {f:'K401',t:'BT',a:60,l:'$$ equity (index funds)',est:1,b:56,why:'Net 401(k) equity inflows × ~35% Mag-7 index weight.'},
  {f:'TSY',t:'PWR',a:25,l:'tax credits',est:1,b:126,src:'ira',why:'IRA green credits average ~$116B a year over 2025–34, now cut by OBBBA. Clean-electricity share split across utilities and generators.'},
  {f:'TSY',t:'UTIL',a:20,l:'tax credits',est:1,b:84,src:'ira',why:'Same basis as above.'},
  {f:'BT',t:'HC',l:'automating work',b:-56},
  {f:'RA',t:'PWR',a:40,l:'infra capital',est:1,b:56,why:'Private infrastructure money going into generation and transmission.'},
- {f:'HC',t:'CONS',a:30,l:'fees',est:1,b:-56,src:'con',why:'Healthcare is roughly 20–25% of the ~$132B US consulting market.'},
- {f:'BT',t:'CONS',a:20,l:'fees',est:1,b:-56,src:'con',why:'Tech-client share of consulting fees.'},
+ {sub:1,f:'HC',t:'CONS',a:30,l:'fees',est:1,b:-56,src:'con',why:'Healthcare is roughly 20–25% of the ~$132B US consulting market. Already counted inside the BEA professional-services arrows; shown for the finance view and left out of box totals.'},
+ {sub:1,f:'BT',t:'CONS',a:20,l:'fees',est:1,b:-56,src:'con',why:'Tech-client share of consulting fees. Already counted inside the BEA professional-services arrows; shown for the finance view and left out of box totals.'},
  {f:'CONS',t:'BT',l:'AI slide decks',b:-56},
  {f:'CONS',t:'SB',l:'AI slide decks',b:-56},
  {f:'BTG',t:'K401',a:20,l:'contributions',est:1,b:84,why:'Big tech employees maxing out 401(k)s.'},
@@ -448,14 +449,17 @@ const E=[
  {f:'M_FED',t:'FED',l:'information',b:-42},{f:'M_FED',t:'TSY',l:'information',b:56},
  {f:'M_PWR',t:'PWR',l:'information',b:-42},{f:'M_PWR',t:'UTIL',l:'information',b:56},
  // finance ecosystem
- {f:'CD',t:'SB',a:1200,l:'strategic acquisitions',est:1,b:-42,src:'ma',why:'US M&A was ~$2.5T in 2025; roughly half is corporate (strategic) buyers.'},
- {f:'PE',t:'SB',a:450,l:'buyouts (equity)',est:1,b:-168,src:'pe',why:'US PE deal value $1.16T in 2025; ~40% equity, rest debt. Targets are mostly mid-market companies.'},
+ {f:'CD',t:'BOOM',l:'buys companies from shareholders + owners',a:600,est:1,swap:1,b:-60,src:'ma',why:'Strategic M&A (~half of ~$2.5T US M&A in 2025). Sellers are public shareholders and private owners, who skew older and wealthy. Cash for ownership: the buyer gets a company, the seller gets cash. Not income or spending. Split by seller is rough.'},
+ {f:'CD',t:'YP',l:'buys companies from founders + shareholders',a:300,est:1,swap:1,b:60,src:'ma',why:'Working-age founders, employees with equity and shareholders selling to strategic buyers. Cash for ownership: the buyer gets a company, the seller gets cash. Not income or spending. Rough split.'},
+ {f:'CD',t:'PE',l:'buys PE-owned companies (PE exits)',a:300,est:1,swap:1,b:-60,src:'ma',why:'Sales of sponsor-backed companies to corporates, a main PE exit route. Cash for ownership: the buyer gets a company, the seller gets cash. Not income or spending. Rough split.'},
+ {f:'PE',t:'BOOM',l:'buyouts: buys firms from owners',a:270,est:1,swap:1,b:60,src:'pe',why:'Equity portion of US PE buyouts (~40% of $1.16T deal value). Sellers are founders and families, often retiring owners. Cash for ownership: the buyer gets a company, the seller gets cash. Not income or spending. Rough split.'},
+ {f:'PE',t:'YP',l:'buyouts: buys firms from owners',a:180,est:1,swap:1,b:-60,src:'pe',why:'Working-age founders and owners selling to PE. Cash for ownership: the buyer gets a company, the seller gets cash. Not income or spending. Rough split.'},
  {f:'PCR',t:'PE',a:250,l:'LBO / direct loans',est:1,b:-42,src:'pe',why:'Direct lending to sponsor-backed companies, ~half of the debt in US buyouts.'},
  {f:'PE',t:'BOOM',a:250,l:'exit distributions',est:1,b:-56,src:'kpmg',why:'Distributions back to pension/insurer LPs; global PE exits were ~$1.3T in 2025.'},
  {f:'BOOM',t:'PE',a:140,l:'pension LP commitments',est:1,b:-56,src:'pe',why:'Public/corporate pensions are ~30–40% of US PE fundraising (~$300–400B).'},
  {f:'VC',t:'SB',a:200,l:'startup rounds',est:1,b:-126,src:'vc',why:'US VC deployed $320B in 2025; non-frontier-lab share.'},
  {f:'VC',t:'BT',a:120,l:'frontier-lab rounds',est:1,b:-42,src:'vc',why:'AI got $222B of US VC; OpenAI/Anthropic/xAI megarounds ≈ half.'},
- {f:'SEC',t:'BOOM',a:120,l:'buys pension LP stakes',est:1,b:84,src:'sec',why:'Global secondaries $240B in 2025; US roughly half, much of it pensions selling for liquidity.'},
+ {f:'SEC',t:'BOOM',swap:1,a:120,l:'buys pension LP stakes',est:1,b:84,src:'sec',why:'Global secondaries $240B in 2025; US roughly half, much of it pensions selling for liquidity.'},
  {f:'LPI',t:'PE',a:100,l:'LP commitments',est:1,b:56,src:'pe',why:'Endowments, SWFs and family offices as PE LPs.'},
  {f:'PE',t:'HC',a:80,l:'healthcare buyouts',est:1,b:84,src:'pe',why:'Healthcare is ~10–15% of US PE deal value; equity portion.'},
  {f:'BT',t:'CD',a:80,l:'M&A budget (e.g. Wiz $32B)',est:1,b:-112,src:'ma',why:'Big tech acquisitions per year, run through corp dev.'},
@@ -471,7 +475,7 @@ const E=[
  {f:'CD',t:'IB',a:25,l:'advisory fees',est:1,b:-42,src:'ib',why:'Global IB revenue >$100B in 2025; US ~half; corporate share of M&A/ECM/DCM fees.'},
  {f:'MZ',t:'PE',a:25,l:'junior capital',est:1,b:-42,src:'pe',why:'Mezz/pref equity in buyout capital stacks.'},
  {f:'PE',t:'IB',a:15,l:'M&A + LevFin fees',est:1,b:-84,src:'ib',why:'Sponsor fees, ~30% of US IB revenue.'},
- {f:'IS',t:'SB',a:15,l:'acquisitions',est:1,b:-42,why:'Fundless sponsors buying lower-mid-market companies.'},
+ {f:'IS',t:'BOOM',l:'buys firms from owners',a:15,est:1,swap:1,b:-42,why:'Fundless sponsors buying lower-mid-market companies, often from retiring owners. Cash for ownership: the buyer gets a company, the seller gets cash. Not income or spending.'},
  {f:'LPI',t:'IS',a:10,l:'deal-by-deal equity',est:1,b:-112,why:'Family offices back independent sponsors deal by deal.'},
  {f:'PCR',t:'IS',a:8,l:'deal financing',est:1,b:112,why:'Private credit financing on independent-sponsor deals.'},
  {f:'PE',t:'TAS',a:8,l:'QoE / FDD',est:1,b:-56,why:'Quality-of-earnings and financial diligence on every LBO.'},
@@ -548,7 +552,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const SN={};let k=0;E.forEach(e=>{if(e.src&&!SN[e.src])SN[e.src]=++k});
 const MAX=5800,WMAX=130;
 const wid=a=>mode==='lin'?a/MAX*WMAX:Math.sqrt(a/MAX)*WMAX;
-N.forEach(n=>{n.in=0;n.out=0});E.forEach(e=>{if(e.a&&!e.self){byId[e.f].out+=e.a;byId[e.t].in+=e.a}});
+N.forEach(n=>{n.in=0;n.out=0});E.forEach(e=>{if(e.a&&!e.self&&!e.sub){byId[e.f].out+=e.a;byId[e.t].in+=e.a}});
 function clip(n,px,py){const dx=px-n.x,dy=py-n.y,hw=n.w/2+3,hh=(n.h||H0)/2+3;const s=Math.min(Math.abs(dx)?hw/Math.abs(dx):1e9,Math.abs(dy)?hh/Math.abs(dy):1e9);return[n.x+dx*s,n.y+dy*s]}
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const q in attrs)e.setAttribute(q,attrs[q]);parent&&parent.appendChild(e);return e}
 function wrap(t,n){const out=[];let line='';t.split(' ').forEach(w=>{if((line+' '+w).trim().length>n){out.push(line.trim());line=w}else line+=' '+w});if(line.trim())out.push(line.trim());return out}
@@ -559,13 +563,13 @@ function draw(){
  // title block
  const T=el('g',{},svg);
  el('text',{x:120,y:110,class:'h1'},T).textContent='US economy map · updated Dec 16, 2026';
- el('text',{x:120,y:150,class:'sub'},T).textContent=`US flows, about 2025–26, $ per year. Solid arrows = money; width ${mode==='lin'?'proportional to dollars (1 unit ≈ $'+Math.round(MAX/WMAX)+'B/yr; flows under ~$30B are thinner than a unit, so a hairline guide marks them)':'∝ √dollars (readable; ratios not true)'}. Dashed = information, labor, automation. Provenance: no mark = filed figure (10-K or official release); ° = derived from a filed total with a stated split; * = estimate. [n] = source number (see Sources).`;
+ el('text',{x:120,y:150,class:'sub'},T).textContent=`US flows, about 2025–26, $ per year. Solid arrows = money; width ${mode==='lin'?'proportional to dollars (1 unit ≈ $'+Math.round(MAX/WMAX)+'B/yr; flows under ~$30B are thinner than a unit, so a hairline guide marks them)':'∝ √dollars (readable; ratios not true)'}. Dashed = information, labor, automation. Dotted = asset swap (cash for ownership: acquisitions, buyouts, stake sales), not income or spending. Provenance: no mark = filed figure (10-K or official release); ° = derived from a filed total with a stated split; * = estimate. [n] = source number (see Sources).`;
  const gP=el('g',{class:'pkg'},svg);
  P.forEach(p=>{const tw=p.n.length*7.6+110;el('path',{d:`M${p.x0},${p.y0} h${tw} v-24 h-${tw} z`},gP);el('rect',{x:p.x0,y:p.y0,width:p.x1-p.x0,height:p.y1-p.y0},gP);el('text',{x:p.x0+8,y:p.y0-7},gP).textContent='«package» '+p.n});
  const gE=el('g',{},svg),gN=el('g',{},svg),L=[];NG={};EG=[];
  E.forEach((e,i)=>{
   const A=byId[e.f],B=byId[e.t],money=!!e.a,w=money?wid(e.a):1.8;
-  const g=el('g',{class:'edge'+(money?'':' info'),'data-i':i},gE);EG.push({e,g});
+  const g=el('g',{class:'edge'+(money?'':' info')+(e.swap?' swap':'')+(e.sub?' subf':''),'data-i':i},gE);EG.push({e,g});
   let d,ex,ey,ux,uy,pt;
   if(e.self){const x0=A.x+A.w/2-40,y0=A.y-(A.h||H0)/2,x1=A.x+A.w/2,y1=A.y-10;ex=x1+3;ey=y1;
    d=`M${x0},${y0} C${x0+60},${y0-260} ${x1+300},${y1-80} ${ex+18},${ey}`;ux=-1;uy=0;pt=()=>[x1+120,y0-150];}
@@ -630,7 +634,7 @@ let TOTALH=5200,NG={},EG=[];
 function clearFocus(){svg.classList.remove('focus');svg.querySelectorAll('.on,.nb').forEach(x=>x.classList.remove('on','nb','fin','fout'));const b=document.getElementById('sel');if(b)b.style.display='none'}
 function focusNode(id){clearFocus();const n=N.find(x=>x.id===id);if(!n||!NG[id])return;svg.classList.add('focus');NG[id].classList.add('on');
  let si=0,so=0,ci=0,co=0;EG.forEach(({e,g})=>{if(e.f!==id&&e.t!==id)return;g.classList.add('on');g.lbl&&g.lbl.classList.add('on');if(e.f!==e.t){const c=e.t===id?'fin':'fout';g.classList.add(c);g.lbl&&g.lbl.classList.add(c)}const o=e.f===id?e.t:e.f;NG[o]&&NG[o].classList.add('nb');
-  if(e.a&&e.f!==e.t){if(e.t===id){si+=e.a;ci++}else{so+=e.a;co++}}});
+  if(e.a&&e.f!==e.t&&!e.sub){if(e.t===id){si+=e.a;ci++}else{so+=e.a;co++}}});
  const b=document.getElementById('sel');b.innerHTML=`<b>${n.n}</b><span><i class="gi">in ${fmt(si)}</i> (${ci} flows) · <i class="ro">out ${fmt(so)}</i> (${co} flows)</span><button aria-label="Clear selection">×</button>`;
  b.style.display='flex';b.querySelector('button').onclick=clearFocus}
 // pan / zoom
